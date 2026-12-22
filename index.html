@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周家嶙｜個人作品集</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f1220;
+      color: #e8eaf2;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: #a7aec2;
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 18, 32, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: #00d9c0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #c8cede;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00d9c0;
+    }
+
+    /* 首頁 */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 30%, #202c43 0%, #0f1220 65%);
+    }
+
+    .hero-content {
+      width: 100%;
+    }
+
+    .hero-avatar {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 25px;
+      border-radius: 50%;
+      background: #191e30;
+      border: 3px solid #00d9c0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 60px);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #00d9c0;
+    }
+
+    .hero p {
+      color: #a7aec2;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .hero-description {
+      margin-bottom: 30px !important;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00d9c0;
+      color: #0f1220;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0,217,192,0.25);
+    }
+
+    /* 關於我 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-photo {
+      min-height: 380px;
+      background: linear-gradient(135deg, #1b5360, #252c4b);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+    }
+
+    .about-tag {
+      color: #00d9c0;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .about-text h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #a7aec2;
+      margin-bottom: 18px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .feature-card {
+      background: #191e30;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .feature-card h3 {
+      color: #00d9c0;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* 作品集 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: #191e30;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .project-image {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+    }
+
+    .project-image.one {
+      background: linear-gradient(135deg, #176b75, #263c68);
+    }
+
+    .project-image.two {
+      background: linear-gradient(135deg, #783e78, #333d72);
+    }
+
+    .project-image.three {
+      background: linear-gradient(135deg, #a45b37, #5b427a);
+    }
+
+    .project-content {
+      padding: 23px;
+    }
+
+    .project-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: #a7aec2;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: rgba(0,217,192,0.12);
+      color: #00d9c0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .project-link {
+      color: #00d9c0;
+      font-weight: 600;
+    }
+
+    /* 金句橫幅 */
+    .quote-banner {
+      min-height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      background:
+        linear-gradient(to right, rgba(15,18,32,0.95), rgba(15,18,32,0.45)),
+        linear-gradient(135deg, #174c58, #252b4c);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .quote-content {
+      max-width: 850px;
+    }
+
+    .quote-content h2 {
+      font-size: clamp(25px, 4vw, 42px);
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .quote-content p {
+      color: #00d9c0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* 生活照片牆 */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: #191e30;
+      padding: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-card p {
+      color: #c8cede;
+      text-align: center;
+      padding: 14px 5px 5px;
+      font-size: 15px;
+    }
+
+    /* 技能展示 */
+    .skills-container {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .skill {
+      margin-bottom: 28px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .skill-info span:last-child {
+      color: #00d9c0;
+    }
+
+    .skill-bar {
+      height: 12px;
+      background: #292f43;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      width: var(--target);
+      background: linear-gradient(90deg, #00a995, #00d9c0);
+      border-radius: 20px;
+      animation: fillBar 1.5s ease forwards;
+    }
+
+    @keyframes fillBar {
+      from {
+        width: 0;
+      }
+      to {
+        width: var(--target);
+      }
+    }
+
+    /* 頁尾 */
+    footer {
+      padding: 30px 15px;
+      text-align: center;
+      background: #191e30;
+      color: #a7aec2;
+      font-size: 14px;
+    }
+
+    /* 平板 */
+    @media (max-width: 850px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+    }
+
+    /* 手機 */
+    @media (max-width: 600px) {
+      section {
+        padding: 65px 0;
+      }
+
+      nav {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 75vh;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        min-height: 280px;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-banner {
+        min-height: 55vh;
+        background:
+          linear-gradient(to top, rgba(15,18,32,0.95), rgba(15,18,32,0.4)),
+          linear-gradient(135deg, #174c58, #252b4c);
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Jialin.</a>
+
+      <ul class="nav-links">
+        <li><a href="#home">首頁</a></li>
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#projects">作品集</a></li>
+        <li><a href="#photos">生活照片</a></li>
+        <li><a href="#skills">我的技能</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 首頁 -->
+  <section class="hero" id="home">
+    <div class="hero-content container">
+      <div class="hero-avatar">🎧</div>
+
+      <h1>Hi, I'm <span>周家嶙</span></h1>
+
+      <p>喜歡聽音樂</p>
+      <p class="hero-description">我是僑光科的大學生</p>
+
+      <a href="#projects" class="btn">探索我的作品</a>
+    </div>
+  </section>
+
+  <!-- 關於我 -->
+  <section id="about">
+    <div class="container about-grid">
+
+      <div class="about-photo">
+        📷
+      </div>
+
+      <div class="about-text">
+        <div class="about-tag">ABOUT ME</div>
+
+        <h2>關於我</h2>
+
+        <p>
+          哈囉！我是周家嶙，是一個喜歡音樂、充滿創意的人。
+          平常喜歡聽音樂，也喜歡透過不同的方式發揮自己的想法。
+        </p>
+
+        <p>
+          在學習的過程中，我接觸過市場調查問卷、音樂歌詞創作，
+          也使用 Google 表單和 Google 試算表完成相關作品。
+        </p>
+
+        <div class="about-features">
+          <div class="feature-card">
+            <h3>🎵 熱愛音樂</h3>
+            <p>喜歡聽音樂，享受旋律帶來的感受。</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>💡 創意發想</h3>
+            <p>喜歡嘗試不同想法，創造自己的作品。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 專案展示 -->
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">我的作品集</h2>
+      <p class="section-subtitle">用不同的方式記錄學習與創作成果</p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-image one">📊</div>
+
+          <div class="project-content">
+            <h3>市場調查問卷</h3>
+
+            <p>
+              透過問卷設計與資料整理，了解消費者的想法與需求。
+            </p>
+
+            <div class="tags">
+              <span class="tag">Google 表單</span>
+              <span class="tag">市場調查</span>
+            </div>
+
+            <a href="#" class="project-link">查看作品 →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image two">🎵</div>
+
+          <div class="project-content">
+            <h3>音樂歌詞創作</h3>
+
+            <p>
+              透過文字與音樂，將想法和情感轉化成創作。
+            </p>
+
+            <div class="tags">
+              <span class="tag">歌詞創作</span>
+              <span class="tag">音樂</span>
+            </div>
+
+            <a href="#" class="project-link">查看作品 →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image three">💻</div>
+
+          <div class="project-content">
+            <h3>電腦簡報製作</h3>
+
+            <p>
+              展示電腦簡報製作相關作品。
+            </p>
+
+            <div class="tags">
+              <span class="tag">簡報製作</span>
+              <span class="tag">創意設計</span>
+            </div>
+
+            <a href="#" class="project-link">查看作品 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 金句橫幅 -->
+  <section class="quote-banner">
+    <div class="quote-content">
+      <h2>
+        「保持熱愛，持續創作，讓每一個想法都成為自己的故事。」
+      </h2>
+
+      <p>— 周家嶙</p>
+    </div>
+  </section>
+
+  <!-- 生活照片牆 -->
+  <section id="photos">
+    <div class="container">
+
+      <h2 class="section-title">生活照片</h2>
+
+      <p class="section-subtitle">
+        記錄生活中美好的瞬間
+      </p>
+
+      <div class="photos-grid">
+
+        <div class="photo-card">
+          <img
+            src="IMG_5195.PNG"
+            alt="記錄生活中美好的瞬間。"
+          >
+
+          <p>記錄生活中美好的瞬間。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能展示 -->
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">我的技能</h2>
+
+      <p class="section-subtitle">
+        持續學習，累積自己的能力
+      </p>
+
+      <div class="skills-container">
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>HTML</span>
+            <span>80%</span>
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-progress" style="--target: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>CSS</span>
+            <span>75%</span>
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-progress" style="--target: 75%;"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-info">
+            <span>JavaScript</span>
+            <span>65%</span>
+          </div>
+
+          <div class="skill-bar">
+            <div class="skill-progress" style="--target: 65%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>© 2026 周家嶙｜個人作品集</p>
+  </footer>
+
+</body>
+</html>
